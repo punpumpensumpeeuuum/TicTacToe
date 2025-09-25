@@ -1,11 +1,13 @@
 #include <iostream>
-#include "board.cpp"
+#include "board.hpp"
+#include "game.hpp"
 
 using namespace std;
 
 int main()
 {
-	Board game;
+	Game game;
+	Board board;
 
-	game.mainmenu();
+	game.mainmenu(board);
 }
