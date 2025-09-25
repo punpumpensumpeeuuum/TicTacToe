@@ -48,6 +48,21 @@ vector<string>	Board::printcross()
 	};
 }
 
+void	Board::printselect()
+{
+	cout << " _________________________________ " << endl;
+	cout << "|                                 |" << endl;
+	cout << "|       Choose your player        |" << endl;
+	cout << "+---------------------------------+" << endl;
+	cout << "|                                 |" << endl;
+	cout << "| 1. XXX     XXX  2.     ooo      |" << endl;
+	cout << "|      XXX XXX        oO     Oo   |" << endl;
+	cout << "|        XXX         O         O  |" << endl;
+	cout << "|      XXX XXX        oO     Oo   |" << endl;
+	cout << "|    XXX     XXX         ooo      |" << endl;
+	cout << "|_________________________________|" << endl;
+}
+
 void	Board::printmenu(Game& game)
 {
 	cout << " _________________________________ " << endl;
@@ -57,21 +72,23 @@ void	Board::printmenu(Game& game)
 	cout << "|                                 |" << endl;
 	cout << "|      1. player vs player        |" << endl;
 	cout << "|      2. player vs cpu           |" << endl;
-	cout << "|      3. timer " << boolalpha << setw(5) << left << game.timer << "             |" << endl;
+	cout << "|      3. timed mode " << boolalpha << setw(5) << left << game.timer << "        |" << endl;
 	cout << "|                                 |" << endl;
 	cout << "|      4. exit                    |" << endl;
 	cout << "|_________________________________|" << endl;
+	cout << "Insert option: " << endl;
 }
 
-void	Board::printvictory(Game& game)
+void	Board::printvictory(Game& game, int moves)
 {
 	printgame(game);
-	if (!game.pturn)
+	if (moves == 9)
+		cout << "🥱No one wins, its a draw🥱" << endl;
+	else if (!game.pturn)
 		cout << "🎈CONGRATULATIONS PLAYER O WON🎈" << endl;
 	else
 		cout << "🎈CONGRATULATIONS PLAYER X WON🎈" << endl;
 	game.cleanBoard();
-	game.mainmenu(*this);
 }
 
 void	Board::printgame(Game& game)

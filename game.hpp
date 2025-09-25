@@ -26,8 +26,11 @@ class Game
 
 		void			cleanBoard();
 		bool			checkwin();
+		void			selectscreen(Board& board);
 		void			mainmenu(Board& board);
 		void			playervsplayer(Board& board);
+		void			playervscpu(Board& board);
+		void			easyai(int move);
 };
 
 #endif

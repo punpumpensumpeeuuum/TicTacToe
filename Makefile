@@ -7,6 +7,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	@g++ $(OBJS) -o $@
 	@clear
+	@./tictactoe
 
 %.o: %.cpp
 	g++ -c $< -o $@
@@ -14,5 +15,4 @@ $(NAME): $(OBJS)
 clean:
 	@rm -fr $(OBJS) $(NAME)
 
-re:
-	@clean all
+re: clean all

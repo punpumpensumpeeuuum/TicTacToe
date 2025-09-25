@@ -22,8 +22,9 @@ class Board
 		vector<string>	printsquare();
 		vector<string>	printcircle();
 		vector<string>	printcross();
+		void			printselect();
 		void			printmenu(Game& game);
-		void			printvictory(Game& game);
+		void			printvictory(Game& game, int moves);
 		void			printgame(Game& game);
 };
 
